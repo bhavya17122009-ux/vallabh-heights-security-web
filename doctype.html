@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Intercom System</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h2 { color: var(--primary); margin-bottom: 10px; }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Tower Selection Buttons */
+        .tower-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tower-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tower-btn:active { transform: scale(0.95); }
+
+        /* Grid of Flats */
+        .flat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            display: none; /* Hidden until tower is clicked */
+        }
+
+        .call-link {
+            text-decoration: none;
+            background: #fff;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 15px 5px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .call-link:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Security Desk</h2>
+        <p>Select Tower to view Flats:</p>
+
+        <div class="tower-nav">
+            <button class="tower-btn" onclick="showTower('A')">TOWER A</button>
+            <button class="tower-btn" onclick="showTower('B')">TOWER B</button>
+        </div>
+
+        <div id="towerA" class="flat-grid">
+            <div class="section-title">Tower A Flats</div>
+            <a href="tel:9876543210" class="call-link">101</a>
+            <a href="tel:9876543211" class="call-link">102</a>
+            <a href="tel:9876543212" class="call-link">201</a>
+            <a href="tel:9876543213" class="call-link">202</a>
+            <a href="tel:9876543214" class="call-link">301</a>
+            <a href="tel:9876543215" class="call-link">302</a>
+        </div>
+
+        <div id="towerB" class="flat-grid">
+            <div class="section-title">Tower B Flats</div>
+            <a href="tel:9123456780" class="call-link">101</a>
+            <a href="tel:9123456781" class="call-link">102</a>
+            <a href="tel:9123456782" class="call-link">201</a>
+            <a href="tel:9123456783" class="call-link">202</a>
+        </div>
+    </div>
+
+    <script>
+        function showTower(tower) {
+            // Hide all grids
+            document.getElementById('towerA').style.display = 'none';
+            document.getElementById('towerB').style.display = 'none';
+
+            // Show selected grid
+            if(tower === 'A') {
+                document.getElementById('towerA').style.display = 'grid';
+            } else {
+                document.getElementById('towerB').style.display = 'grid';
+            }
+        }
+    </script>
+
+</body>
+</html>
